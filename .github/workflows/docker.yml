@@ -1,7 +1,7 @@
 name: Deploy
 on:
   workflow_run:
-    workflows: ["Lint"]  # Change to "CI" once tests added
+    workflows: ["CI"]
     branches: [main]
     types:
       - completed

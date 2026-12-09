@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { Agent } from "undici";
+import { Agent, fetch } from "undici";
 
 const baseUrl = process.env.QLIK_PROXY_SERVICE;
 

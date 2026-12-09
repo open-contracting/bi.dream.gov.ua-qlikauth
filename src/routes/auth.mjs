@@ -21,7 +21,7 @@ authRouter.get("/login/google", hasRedirect, async (req, res, next) => {
   })(req, res, next);
 });
 
-authRouter.get("/logout/:userdir/:user", hasRedirect, async (req, res) => {
+authRouter.get("/logout/:userdir/:user", hasRedirect, async (req, res, next) => {
   if (req.session.user) {
     await deleteUserAndSessions(req.session.provider, req.session.user);
   }
@@ -30,10 +30,10 @@ authRouter.get("/logout/:userdir/:user", hasRedirect, async (req, res) => {
   req.session.user = null;
 
   req.session.save((err) => {
-    if (err) next(err);
+    if (err) return next(err);
 
     req.session.regenerate((err) => {
-      if (err) next(err);
+      if (err) return next(err);
 
       res.redirect(req.query.redirect);
     });
@@ -78,7 +78,7 @@ authRouter.get(
     const url = `${redirect}${redirect.indexOf("?") > 0 ? "&" : "?"}qlikTicket=${ticket}`;
 
     req.session.regenerate((err) => {
-      if (err) next(err);
+      if (err) return next(err);
 
       req.session.provider = provider;
       req.session.user = user;
@@ -93,7 +93,7 @@ authRouter.get(
   },
 );
 
-export default function useAuthRouter(app) {
+export default function useAuthRouter(app, strategyOptions = {}) {
   app.use(passport.initialize());
 
   // https://www.passportjs.org/concepts/authentication/sessions/
@@ -113,6 +113,7 @@ export default function useAuthRouter(app) {
         // https://github.com/jaredhanson/passport-oauth2/blob/master/lib/utils.js
         callbackURL: `${baseUrl}/google_auth_callback`,
         store: true,
+        ...strategyOptions,
       },
       (_accessToken, _refreshToken, profile, cb) => {
         return cb(null, profile);
