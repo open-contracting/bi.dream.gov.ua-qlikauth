@@ -9,7 +9,7 @@
     "ioredis": "^5.2.2",
     "passport": "^0.6.0",
     "passport-google-oauth20": "^2.0.0",
-    "undici": "^6.27.0"
+    "undici": "^6.29.1"
   },
   "devDependencies": {
     "knip": "^6.23.0"
